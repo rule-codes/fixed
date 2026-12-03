@@ -31,14 +31,7 @@ let package = Package(
             url: "https://github.com/rule-codes/store",
             branch: "main"
         ),
-        .package(
-            url: "https://github.com/rule-codes/buffer",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/buffer-linear",
-            branch: "main"
-        ),
+        .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linear"]),
         .package(
             url: "https://github.com/rule-codes/storage",
             branch: "main",
@@ -62,23 +55,9 @@ let package = Package(
                 .product(name: "Store", package: "store"),
                 .product(name: "Buffer", package: "buffer"),
                 .product(name: "Index", package: "index"),
-                .product(
-                    name: "Buffer Linear Primitive",
-                    package: "buffer-linear"
-                ),
-                .product(
-                    name: "Buffer Linear Bounded",
-                    package: "buffer-linear"
-                ),
-                .product(
-                    name: "Buffer Linear Bounded Primitive",
-                    package: "buffer-linear"
-                ),
+                .product(name: "Buffer Linear", package: "buffer"),
                 .product(name: "Storage", package: "storage"),
-                .product(
-                    name: "Memory Allocator",
-                    package: "memory"
-                ),
+                .product(name: "Memory Allocator", package: "memory"),
                 .product(name: "Memory Allocator Protocol", package: "memory"),
                 .product(name: "Memory", package: "memory"),
             ]

@@ -1,6 +1,5 @@
 public import Buffer
-public import Buffer_Linear_Bounded
-public import Buffer_Linear_Primitive
+public import Buffer_Linear
 public import Index
 public import Memory
 public import Memory_Allocator

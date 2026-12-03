@@ -1,6 +1,5 @@
 import Buffer
-import Buffer_Linear_Bounded_Primitive
-import Buffer_Linear_Primitive
+import Buffer_Linear
 import Buffer_Test_Support
 import Fixed
 import Index
