@@ -15,15 +15,7 @@ let package = Package(
         .library(
             name: "Fixed",
             targets: ["Fixed"]
-        ),
-        .library(
-            name: "Fixed Standard Library Integration",
-            targets: ["Fixed Standard Library Integration"]
-        ),
-        .library(
-            name: "Fixed Apple Foundation Integration",
-            targets: ["Fixed Apple Foundation Integration"]
-        ),
+        )
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
@@ -60,17 +52,6 @@ let package = Package(
                 .product(name: "Memory Allocator", package: "memory"),
                 .product(name: "Memory Allocator Protocol", package: "memory"),
                 .product(name: "Memory", package: "memory"),
-            ]
-        ),
-        .target(
-            name: "Fixed Standard Library Integration",
-            dependencies: [.target(name: "Fixed")]
-        ),
-        .target(
-            name: "Fixed Apple Foundation Integration",
-            dependencies: [
-                .target(name: "Fixed"),
-                .target(name: "Fixed Standard Library Integration"),
             ]
         ),
         .testTarget(

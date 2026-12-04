@@ -1,5 +1,4 @@
 public import Buffer
-public import Index
 public import Store
 
 @_documentation(visibility: public)
@@ -21,9 +20,4 @@ extension __Fixed where S: ~Copyable, S: Store.`Protocol` & Buffer.`Protocol` {
         precondition(store.count == store.capacity, "Fixed requires an always-full column")
         self.store = store
     }
-}
-
-extension __Fixed where S: Store.`Protocol` & ~Copyable {
-
-    public typealias Index = Index::Index<S.Element>
 }

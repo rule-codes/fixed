@@ -1,19 +1,20 @@
 public import Buffer
+public import Index
 public import Store
 
 extension __Fixed where S: ~Copyable, S: Store.`Protocol` & Buffer.`Protocol` {
 
     @inlinable
-    public var startIndex: Index { .zero }
+    public var startIndex: Index::Index<S.Element> { .zero }
 
     @inlinable
-    public var endIndex: Index { count.map(Ordinal.init) }
+    public var endIndex: Index::Index<S.Element> { count.map(Ordinal.init) }
 
     @inlinable
-    public func index(after i: Index) -> Index { i.successor.saturating() }
+    public func index(after i: Index::Index<S.Element>) -> Index::Index<S.Element> { i.successor.saturating() }
 
     @inlinable
-    public func index(before i: Index) -> Index {
+    public func index(before i: Index::Index<S.Element>) -> Index::Index<S.Element> {
         do {
             return try i.predecessor.exact()
         } catch {
@@ -25,16 +26,16 @@ extension __Fixed where S: ~Copyable, S: Store.`Protocol` & Buffer.`Protocol` {
 extension __Fixed where S: ~Copyable, S: Store.`Protocol` & Buffer.`Protocol` {
 
     @inlinable
-    public var count: Index.Count { store.count }
+    public var count: Index::Index<S.Element>.Count { store.count }
 
     @inlinable
     public var isEmpty: Bool { store.isEmpty }
 
     @inlinable
-    public var capacity: Index.Count { store.capacity }
+    public var capacity: Index::Index<S.Element>.Count { store.capacity }
 
     @inlinable
-    public var freeCapacity: Index.Count {
+    public var freeCapacity: Index::Index<S.Element>.Count {
         store.capacity.subtract.saturating(store.count)
     }
 }
@@ -42,7 +43,7 @@ extension __Fixed where S: ~Copyable, S: Store.`Protocol` & Buffer.`Protocol` {
 extension __Fixed where S: ~Copyable, S: Store.`Protocol` & Buffer.`Protocol` {
 
     @inlinable
-    public subscript(_ index: Index) -> S.Element {
+    public subscript(_ index: Index::Index<S.Element>) -> S.Element {
         _read {
             precondition(index < count, "Index out of bounds")
             yield store[index]
@@ -55,7 +56,7 @@ extension __Fixed where S: ~Copyable, S: Store.`Protocol` & Buffer.`Protocol` {
     }
 
     @inlinable
-    public func withElement<R>(at index: Index, _ body: (borrowing S.Element) -> R) -> R {
+    public func withElement<R>(at index: Index::Index<S.Element>, _ body: (borrowing S.Element) -> R) -> R {
         precondition(index < count, "Index out of bounds")
         return body(store[index])
     }
@@ -64,17 +65,17 @@ extension __Fixed where S: ~Copyable, S: Store.`Protocol` & Buffer.`Protocol` {
 extension __Fixed where S: ~Copyable, S.Element: Copyable, S: Store.`Protocol` & Buffer.`Protocol` {
 
     @inlinable
-    public func element(at index: Index) -> S.Element? {
+    public func element(at index: Index::Index<S.Element>) -> S.Element? {
         guard index < count else { return nil }
         return store[index]
     }
 
     @inlinable
     public func element(
-        at base: Index,
-        offsetBy offset: Index.Offset
+        at base: Index::Index<S.Element>,
+        offsetBy offset: Index::Index<S.Element>.Offset
     ) -> S.Element? {
-        let newIndex: Index
+        let newIndex: Index::Index<S.Element>
         do {
             newIndex = try base + offset
         } catch {
@@ -88,7 +89,7 @@ extension __Fixed where S: ~Copyable, S.Element: Copyable, S: Store.`Protocol` &
 extension __Fixed where S: ~Copyable, S: Store.`Protocol` & Buffer.`Protocol` {
 
     @inlinable
-    public mutating func swap(at i: Index, with j: Index) {
+    public mutating func swap(at i: Index::Index<S.Element>, with j: Index::Index<S.Element>) {
         precondition(i < count && j < count, "Index out of bounds")
         guard i != j else { return }
         store.unshare()
