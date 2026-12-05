@@ -49,8 +49,6 @@ let package = Package(
                 .product(name: "Index", package: "index"),
                 .product(name: "Buffer Linear", package: "buffer"),
                 .product(name: "Storage", package: "storage"),
-                .product(name: "Memory Allocator", package: "memory"),
-                .product(name: "Memory Allocator Protocol", package: "memory"),
                 .product(name: "Memory", package: "memory"),
             ]
         ),

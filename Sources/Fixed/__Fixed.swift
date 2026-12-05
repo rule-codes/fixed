@@ -2,8 +2,6 @@ public import Buffer
 public import Buffer_Linear
 public import Index
 public import Memory
-public import Memory_Allocator
-public import Memory_Allocator_Protocol
 public import Standard_Library_Extensions_Span
 public import Storage
 

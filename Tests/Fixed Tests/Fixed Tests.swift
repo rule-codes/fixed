@@ -4,7 +4,6 @@ import Buffer_Test_Support
 import Fixed
 import Index
 import Memory
-import Memory_Allocator
 import Ordinal
 import Storage
 import Tagged
