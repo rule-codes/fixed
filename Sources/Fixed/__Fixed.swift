@@ -38,7 +38,7 @@ extension __Fixed where S: ~Copyable {
             minimumCapacity: count,
             initializingCount: count,
             with: { ptr in
-                (0..<Int(bitPattern: count)).forEach { i in
+                for i in 0..<Int(bitPattern: count) {
                     let index = Index::Index<E>(Ordinal(UInt(i)))
                     ptr.append(initializer(index))
                 }
