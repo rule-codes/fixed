@@ -1,6 +1,6 @@
 # fixed
 
-Use this package when you need a heap-allocated column whose length is chosen once at creation and never changes, with every slot holding an element from the start, including move-only elements. Start from `Fixed<E>`, built with `init(count:initializingWith:)`, `init(repeating:count:)` or `init(capacity:initializingWith:)`. `__Fixed<S>` wraps any always-full store of your own through `init(store:)`. If the column has to hold fewer elements than its capacity, use `Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<E>>.Linear.Bounded` directly. If it has to grow, use the array in swift-array.
+Use this package when you need a heap-allocated column whose length is chosen once at creation and never changes, with every slot holding an element from the start, including move-only elements. Start from `Fixed<E>`, built with `init(count:initializingWith:)`, `init(repeating:count:)` or `init(capacity:initializingWith:)`. `__Fixed<S>` wraps any always-full store of your own through `init(store:)`. If the column has to hold fewer elements than its capacity, use `Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<E>>.Linear.Bounded` directly. If it has to grow, use the array in array.
 
 ## Laws
 
