@@ -82,15 +82,12 @@ extension __Fixed where S: ~Copyable {
     }
 }
 
-@_spi(Unsafe)
 extension __Fixed where S: ~Copyable {
 
-    @unsafe
     @inlinable
-    public func withUnsafeBufferPointer<E, R, Failure: Swift::Error>(
-        _ body: (UnsafeBufferPointer<E>) throws(Failure) -> R
-    ) throws(Failure) -> R
+    @_lifetime(borrow self)
+    public func span<E: ~Copyable>() -> Swift::Span<E>
     where S == Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<E>>.Linear.Bounded {
-        try unsafe store.withUnsafeBufferPointer(body)
+        store.span
     }
 }

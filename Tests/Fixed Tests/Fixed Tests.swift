@@ -90,6 +90,16 @@ struct `Fixed Tests` {
     }
 
     @Test
+    func `span reads every slot in order`() {
+        var f = FixedArray<Int>(repeating: 1, count: Index<Int>.Count(3))
+        f[2] = 30
+        let span = f.span()
+        #expect(span.count == 3)
+        #expect(span[0] == 1)
+        #expect(span[2] == 30)
+    }
+
+    @Test
     func `move-only elements live in Fixed and tear down once`() throws {
         Probe.reset()
         do {
