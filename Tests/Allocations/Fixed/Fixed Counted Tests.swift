@@ -53,7 +53,7 @@
         @Test
         func `__Fixed.init(count:initializingWith:) by hand`() {
             Self.record("__Fixed.init(count:initializingWith:)", expected: 1) {
-                Benchmark.consume(try? Fixed::Fixed<Swift.Int>(count: Self.count) { _ in 7 })
+                do { Benchmark.consume(try Fixed::Fixed<Swift.Int>(count: Self.count) { _ in 7 }) } catch {}
             }
         }
 

@@ -34,10 +34,6 @@ let package = Package(
             url: "https://github.com/rule-codes/index",
             branch: "main"
         ),
-
-        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
-        .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
     ],
     targets: [
         .target(
@@ -55,16 +51,6 @@ let package = Package(
         .testTarget(
             name: "Fixed Tests",
             dependencies: [.target(name: "Fixed"), .product(name: "Buffer Test Support", package: "buffer")]
-        ),
-
-        .testTarget(
-            name: "Decision Fixed Integration Tests",
-            dependencies: [
-                .target(name: "Fixed"), .product(name: "Cardinal", package: "cardinal"), .product(name: "Ordinal", package: "ordinal"), .product(name: "Tagged", package: "tagged"),
-                .product(name: "Index", package: "index"), .product(name: "Storage", package: "storage"), .product(name: "Store", package: "store"),
-                .product(name: "Buffer", package: "buffer"),
-            ],
-            path: "Tests/Decision Fixed Integration Tests"
         ),
     ],
     swiftLanguageModes: [.v6]

@@ -39,8 +39,6 @@ struct `Fixed Tests` {
     @Suite struct Integration {}
 
     @Test
-
-    @_optimize(none)
     func `checked init populates every slot; properties hold`() throws {
         let f = try FixedArray<Int>(count: Index<Int>.Count(3)) { _ in 7 }
         let count = f.count
@@ -54,8 +52,6 @@ struct `Fixed Tests` {
     }
 
     @Test
-
-    @_optimize(none)
     func `repeating + subscript read-write + swap`() {
         var f = FixedArray<Int>(repeating: 1, count: Index<Int>.Count(3))
         f[0] = 10
@@ -70,8 +66,6 @@ struct `Fixed Tests` {
     }
 
     @Test
-
-    @_optimize(none)
     func `mutableSpan writes through; index defaults navigate`() throws {
         var f = try FixedArray<Int>(count: Index<Int>.Count(2)) { _ in 5 }
         do {
@@ -118,6 +112,7 @@ private enum Probe {}
 
 extension Probe {
 
+    // SAFETY: only the tests of the serialized suite `Fixed Tests` touch this counter, one at a time.
     nonisolated(unsafe) static var _destroyed: Int = 0
     static func reset() { unsafe _destroyed = 0 }
     static func record() { unsafe _destroyed += 1 }
