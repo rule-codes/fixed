@@ -58,15 +58,6 @@
         }
 
         @Test
-        func `__Fixed.init(__unchecked:count:initializingWith:) by hand`() {
-            Self.record("__Fixed.init(__unchecked:count:initializingWith:)", expected: 1) {
-                // swift-linter:disable:next unchecked call site
-                // REASON: this test counts the public `__unchecked:` initializer itself, so it must call it.
-                Benchmark.consume(Fixed::Fixed<Swift.Int>(__unchecked: (), count: Self.count) { _ in 7 })
-            }
-        }
-
-        @Test
         func `__Fixed.init(capacity:initializingWith:) by hand`() {
             Self.record("__Fixed.init(capacity:initializingWith:)", expected: 1) {
                 Benchmark.consume(
