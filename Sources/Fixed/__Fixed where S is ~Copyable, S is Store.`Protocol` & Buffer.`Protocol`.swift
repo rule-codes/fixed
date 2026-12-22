@@ -12,15 +12,6 @@ extension __Fixed where S: ~Copyable, S: Store.`Protocol` & Buffer.`Protocol` {
 
     @inlinable
     public func index(after i: Index::Index<S.Element>) -> Index::Index<S.Element> { i.successor.saturating() }
-
-    @inlinable
-    public func index(before i: Index::Index<S.Element>) -> Index::Index<S.Element> {
-        do {
-            return try i.predecessor.exact()
-        } catch {
-            preconditionFailure("Fixed.index(before:) called on the start index")
-        }
-    }
 }
 
 extension __Fixed where S: ~Copyable, S: Store.`Protocol` & Buffer.`Protocol` {
@@ -30,9 +21,6 @@ extension __Fixed where S: ~Copyable, S: Store.`Protocol` & Buffer.`Protocol` {
 
     @inlinable
     public var isEmpty: Bool { store.isEmpty }
-
-    @inlinable
-    public var capacity: Index::Index<S.Element>.Count { store.capacity }
 
     @inlinable
     public var freeCapacity: Index::Index<S.Element>.Count {

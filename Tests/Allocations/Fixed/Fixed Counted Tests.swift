@@ -58,19 +58,6 @@
         }
 
         @Test
-        func `__Fixed.init(capacity:initializingWith:) by hand`() {
-            Self.record("__Fixed.init(capacity:initializingWith:)", expected: 1) {
-                Benchmark.consume(
-                    Fixed::Fixed<Swift.Int>(capacity: Self.count) { (output: inout Swift.OutputSpan<Swift.Int>) in
-                        output.append(1)
-                        output.append(2)
-                        output.append(3)
-                    }
-                )
-            }
-        }
-
-        @Test
         func `__Fixed.startIndex by hand`() {
             Self.record("__Fixed.startIndex", expected: 0) { Benchmark.consume(Self.fixed.startIndex) }
         }
@@ -86,11 +73,6 @@
         }
 
         @Test
-        func `__Fixed.index(before:) by hand`() {
-            Self.record("__Fixed.index(before:)", expected: 0) { Benchmark.consume(Self.fixed.index(before: Self.last)) }
-        }
-
-        @Test
         func `__Fixed.count by hand`() {
             Self.record("__Fixed.count", expected: 0) { Benchmark.consume(Self.fixed.count) }
         }
@@ -98,11 +80,6 @@
         @Test
         func `__Fixed.isEmpty by hand`() {
             Self.record("__Fixed.isEmpty", expected: 0) { Benchmark.consume(Self.fixed.isEmpty) }
-        }
-
-        @Test
-        func `__Fixed.capacity by hand`() {
-            Self.record("__Fixed.capacity", expected: 0) { Benchmark.consume(Self.fixed.capacity) }
         }
 
         @Test

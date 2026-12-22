@@ -52,24 +52,6 @@ extension __Fixed where S: ~Copyable {
     where S == Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<E>>.Linear.Bounded {
         self.init(__unchecked: (), count: count, initializingWith: { _ in value })
     }
-
-    @inlinable
-    public init<E: ~Copyable, Failure: Swift::Error>(
-        capacity: Index::Index<E>.Count,
-        initializingWith initializer: (inout Span<E>.Output) throws(Failure) -> Void
-    ) throws(Failure)
-    where S == Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<E>>.Linear.Bounded {
-        let buffer = try Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<E>>.Linear
-            .Bounded(
-                capacity: capacity,
-                initializingWith: initializer
-            )
-        precondition(
-            buffer.count == capacity,
-            "Fixed.init(capacity:initializingWith:) requires the OutputSpan to be fully populated."
-        )
-        self.init(store: buffer)
-    }
 }
 
 extension __Fixed where S: ~Copyable {
