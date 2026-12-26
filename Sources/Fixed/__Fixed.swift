@@ -20,7 +20,7 @@ extension __Fixed where S: ~Copyable {
     }
 
     @inlinable
-    public init<E: ~Copyable>(
+    init<E: ~Copyable>(
         __unchecked: Void,
         count: Index::Index<E>.Count,
         initializingWith initializer: (Index::Index<E>) -> E
